@@ -34,17 +34,33 @@ initial2.addEventListener('mouseover', handleMouseOver);
 const moreProjects = document.querySelector('.more-projects');
 const projectsList = document.getElementById('projects-list');
 const projectsToggle = document.querySelector('.more-projects-toggle');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let listAnimation;
 
 projectsToggle.addEventListener('click', () => {
     const topBefore = projectsToggle.getBoundingClientRect().top;
+    const heightBefore = projectsList.offsetHeight;
+    listAnimation?.cancel();
     const isOpen = moreProjects.classList.toggle('open');
 
     projectsList.inert = !isOpen;
     projectsToggle.setAttribute('aria-expanded', isOpen);
     projectsToggle.setAttribute('aria-label', isOpen ? 'Show fewer projects' : 'Show more projects');
 
-    // keep the arrow in the same spot on screen when the list closes
+    if (!reducedMotion.matches) {
+        listAnimation = projectsList.animate(
+            { height: [`${heightBefore}px`, `${projectsList.offsetHeight}px`] },
+            { duration: 400, easing: 'ease' }
+        );
+    }
+
+    // keep the arrow in the same spot on screen while the list closes
     if (!isOpen) {
-        window.scrollBy({ top: projectsToggle.getBoundingClientRect().top - topBefore, behavior: 'instant' });
+        const followArrow = () => {
+            if (moreProjects.classList.contains('open')) return;
+            window.scrollBy({ top: projectsToggle.getBoundingClientRect().top - topBefore, behavior: 'instant' });
+            if (moreProjects.getAnimations({ subtree: true }).length) requestAnimationFrame(followArrow);
+        };
+        followArrow();
     }
 });

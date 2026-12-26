@@ -25,8 +25,8 @@ html {
 body {
     background-color: var(--bg);
     color: var(--primary);
-    overflow-x: hidden;
-    /* removing the horizontal scrollbar */
+    overflow: clip;
+    /* clip instead of hidden, so the body never gets its own scrollbar during the load animations */
 }
 
 .header {
@@ -267,57 +267,64 @@ body {
     }
 }
 
+@property --list-fade {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+
 .more-projects {
-    position: relative;
     margin-bottom: 18px;
-    interpolate-size: allow-keywords;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .more-projects .projects-display {
+    --list-fade: 0;
     height: 110px;
     margin-top: -10px;
     margin-bottom: 0;
     overflow: hidden;
     filter: blur(4px);
     opacity: 0.6;
-    -webkit-mask-image: linear-gradient(#000, transparent);
-    mask-image: linear-gradient(#000, transparent);
+    -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, var(--list-fade)));
+    mask-image: linear-gradient(#000, rgba(0, 0, 0, var(--list-fade)));
+    transition: filter 0.4s ease, opacity 0.4s ease, --list-fade 0.4s ease;
 }
 
 .more-projects.open .projects-display {
+    --list-fade: 1;
     height: auto;
-    filter: none;
+    filter: blur(0);
     opacity: 1;
-    -webkit-mask-image: none;
-    mask-image: none;
-    transition: height 0.4s ease, filter 0.3s ease, opacity 0.3s ease;
 }
 
 .more-projects-toggle {
-    position: absolute;
-    left: 50%;
-    bottom: 24px;
+    position: relative;
+    justify-self: center;
     width: 44px;
     height: 44px;
+    margin: -68px 0 24px;
     display: grid;
     place-items: center;
-    transform: translateX(-50%);
     color: var(--primary);
     background: var(--bg);
     border: 1px solid var(--primary-light);
     border-radius: 50%;
     cursor: pointer;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    transition: margin 0.4s ease, color 0.2s ease, border-color 0.2s ease;
+
+    i {
+        transition: transform 0.4s ease;
+    }
 }
 
 .more-projects.open .more-projects-toggle {
-    position: static;
-    margin: 6px auto 0;
-    transform: none;
-}
+    margin: 6px 0 0;
 
-.more-projects.open .more-projects-toggle i {
-    transform: rotate(180deg);
+    i {
+        transform: rotate(180deg);
+    }
 }
 
 .more-projects-toggle:hover {
@@ -342,7 +349,9 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .projects-display .project,
-    .more-projects.open .projects-display,
+    .more-projects .projects-display,
+    .more-projects-toggle,
+    .more-projects-toggle i,
     .project-link {
         transition: none;
     }

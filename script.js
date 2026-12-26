@@ -31,3 +31,20 @@ function handleMouseOver() {
 initial1.addEventListener('mouseover', handleMouseOver);
 initial2.addEventListener('mouseover', handleMouseOver);
 
+const moreProjects = document.querySelector('.more-projects');
+const projectsList = document.getElementById('projects-list');
+const projectsToggle = document.querySelector('.more-projects-toggle');
+
+projectsToggle.addEventListener('click', () => {
+    const topBefore = projectsToggle.getBoundingClientRect().top;
+    const isOpen = moreProjects.classList.toggle('open');
+
+    projectsList.inert = !isOpen;
+    projectsToggle.setAttribute('aria-expanded', isOpen);
+    projectsToggle.setAttribute('aria-label', isOpen ? 'Show fewer projects' : 'Show more projects');
+
+    // keep the arrow in the same spot on screen when the list closes
+    if (!isOpen) {
+        window.scrollBy({ top: projectsToggle.getBoundingClientRect().top - topBefore, behavior: 'instant' });
+    }
+});

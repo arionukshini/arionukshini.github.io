@@ -112,15 +112,8 @@
         </div>
       </article>
     </div>
-    <details class="more-projects">
-      <summary>
-        <span class="more-projects-preview" aria-hidden="true">
-          <span>lyfe</span><span>Spiced</span><span>Luna Tomato</span>
-        </span>
-        <span class="more-projects-open-label">More projects <span class="more-projects-count">(10)</span></span>
-        <span class="more-projects-close-label">Show fewer projects</span>
-      </summary>
-      <div id="projects-list" class="projects-display" role="list" aria-label="More projects">
+    <div class="more-projects">
+      <div id="projects-list" class="projects-display" inert role="list" aria-label="More projects">
                 <article class="project" role="listitem">
           <h3>lyfe</h3>
           <p>An offline-first Windows app for goals, important dates, moods, and trusted research. Personal data stays encrypted on the user’s own computer.</p>
@@ -222,7 +215,10 @@
           </div>
         </article>
       </div>
-    </details>
+      <button type="button" class="more-projects-toggle" aria-expanded="false" aria-controls="projects-list" aria-label="Show more projects">
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+    </div>
   </section>
 
   <div class="skills">

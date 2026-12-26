@@ -227,10 +227,6 @@ body {
         border-color: var(--primary-light);
     }
 
-    .project[hidden] {
-        display: none;
-    }
-
     .tag-r {
         color: #ffb8b8;
         background-color: rgba(190, 75, 75, 0.16);
@@ -271,91 +267,28 @@ body {
     }
 }
 
-.project-tools {
-    margin: 0 15px;
-    display: grid;
-    grid-template-columns: minmax(180px, 1fr) auto auto;
-    align-items: end;
-    gap: 8px 14px;
-}
-
-.project-search-label {
-    grid-column: 1 / -1;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.project-search {
-    width: 100%;
-    min-width: 0;
-    padding: 10px 12px;
-    color: var(--primary);
-    background: var(--bg-sec);
-    border: 1px solid var(--primary-light);
-    border-radius: 10px;
-    font: inherit;
-}
-
-.project-search::placeholder {
-    color: #b0b0b0;
-    opacity: 1;
-}
-
-.project-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.project-filter {
-    padding: 9px 12px;
-    color: var(--primary);
-    background: var(--bg-sec);
-    border: 1px solid var(--primary-light);
-    border-radius: 999px;
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.project-filter[aria-pressed="true"] {
-    color: #d9edff;
-    background: rgba(47, 146, 250, 0.18);
-    border-color: var(--acc);
-}
-
-.project-count {
-    min-width: 120px;
-    padding: 9px 0;
-    color: var(--primary-light);
-    font-size: 13px;
-    text-align: right;
-}
-
-.project-empty {
-    margin: 0 15px 12px;
-    padding: 16px;
-    background: var(--bg-sec);
-    border-radius: 10px;
-}
-
-.project-empty[hidden] {
-    display: none;
-}
-
 .more-projects {
-    margin: 0 15px 16px;
-    border: 1px solid var(--primary-light);
-    border-radius: 12px;
-    background: rgba(44, 43, 43, 0.55);
+    margin: 10px 15px 18px;
 }
 
 .more-projects summary {
-    padding: 12px 16px;
+    position: relative;
+    min-height: 132px;
+    padding: 16px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
     border-radius: 12px;
+    border: 1px solid var(--primary-light);
+    background: var(--bg-sec);
     color: var(--primary);
     font-weight: 600;
+    list-style: none;
     cursor: pointer;
+}
+
+.more-projects summary::-webkit-details-marker {
+    display: none;
 }
 
 .more-projects summary:hover {
@@ -368,16 +301,70 @@ body {
 }
 
 .more-projects-count {
-    color: var(--primary-light);
+    color: inherit;
     font-size: 13px;
     font-weight: 400;
+}
+
+.more-projects-preview {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    opacity: 0.62;
+    filter: blur(4px);
+    pointer-events: none;
+}
+
+.more-projects-preview span {
+    padding: 16px 12px;
+    overflow: hidden;
+    color: var(--primary);
+    background: #373736;
+    border: 1px solid var(--primary-light);
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.more-projects-open-label,
+.more-projects-close-label {
+    position: relative;
+    z-index: 1;
+    padding: 10px 16px;
+    color: var(--primary);
+    background: var(--bg);
+    border: 1px solid var(--primary-light);
+    border-radius: 999px;
+}
+
+.more-projects-close-label {
+    display: none;
+}
+
+.more-projects[open] summary {
+    min-height: 0;
+    padding: 4px 10px 14px;
+    display: flex;
+    justify-content: flex-start;
+    border: 0;
+    background: transparent;
+}
+
+.more-projects[open] .more-projects-preview,
+.more-projects[open] .more-projects-open-label {
+    display: none;
+}
+
+.more-projects[open] .more-projects-close-label {
+    display: inline-block;
 }
 
 .more-projects .projects-display {
     margin-top: 0;
 }
 
-.project-tools :focus-visible,
 .project-link:focus-visible {
     outline: 3px solid var(--acc);
     outline-offset: 3px;
@@ -622,13 +609,8 @@ body {
         }
     }
 
-    .project-tools {
-        grid-template-columns: 1fr;
-        align-items: stretch;
-    }
-
-    .project-count {
-        text-align: left;
+    .more-projects-preview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .contactme {

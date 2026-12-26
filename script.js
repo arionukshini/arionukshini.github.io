@@ -32,16 +32,18 @@ initial1.addEventListener('mouseover', handleMouseOver);
 initial2.addEventListener('mouseover', handleMouseOver);
 
 const projectSearch = document.getElementById("project-search");
-const projectCards = Array.from(document.querySelectorAll("#projects-list .project"));
+const projectCards = Array.from(document.querySelectorAll(".projects-display .project"));
 const projectFilters = Array.from(document.querySelectorAll(".project-filter"));
 const projectCount = document.getElementById("project-count");
 const projectEmpty = document.getElementById("project-empty");
+const moreProjects = document.querySelector(".more-projects");
 
 function updateVisibleProjects() {
     const query = projectSearch.value.trim().toLocaleLowerCase();
     const activeFilter = projectFilters.find(
         (button) => button.getAttribute("aria-pressed") === "true"
     )?.dataset.filter ?? "all";
+    const isDefaultView = query === "" && activeFilter === "all";
     let visibleCount = 0;
 
     projectCards.forEach((card) => {
@@ -52,7 +54,17 @@ function updateVisibleProjects() {
         if (isVisible) visibleCount += 1;
     });
 
-    projectCount.textContent = `Showing ${visibleCount} of ${projectCards.length} projects`;
+    const moreProjectsMatch = projectCards.some(
+        (card) => card.dataset.featured === "false" && !card.hidden
+    );
+    if (moreProjects) moreProjects.open = !isDefaultView && moreProjectsMatch;
+
+    if (isDefaultView) {
+        const featuredCount = projectCards.filter((card) => card.dataset.featured === "true").length;
+        projectCount.textContent = `Showing ${featuredCount} featured projects; ${projectCards.length - featuredCount} more below`;
+    } else {
+        projectCount.textContent = `Showing ${visibleCount} matching project${visibleCount === 1 ? "" : "s"}`;
+    }
     projectEmpty.hidden = visibleCount !== 0;
 }
 
@@ -66,5 +78,6 @@ if (projectSearch && projectCount && projectEmpty) {
             updateVisibleProjects();
         });
     });
+    updateVisibleProjects();
 }
 

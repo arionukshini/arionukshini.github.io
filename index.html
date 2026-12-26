@@ -56,153 +56,175 @@
     </div>
   </div>
 
-  <div class="projects">
-    <h2 class="project-title animate__animated animate__fadeInLeft">
+  <section class="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading" class="project-title animate__animated animate__fadeInLeft">
       <span>P</span>rojects
     </h2>
-    <div class="projects-display">
-      <div class="first-half animate__animated animate__fadeIn animate__slower">
-        <div class="project">
-          <p>FIEK Hub</p>
-          <p>
-            A simple platform for FIEK students, with verified information and
-            study materials for IKS.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-y">WIP!</div>
-            <a href="https://arionukshini.github.io/fiekhub" target="_blank"><i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
-        <div class="project">
-          <p>Spicetify Star Ratings</p>
-          <p>
-            Rate your music out of 5 stars inside of Spotify.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-y">WIP!</div>
-            <a href="https://github.com/arionukshini/spicetify-star-ratings" target="_blank"><i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
-        <div class="project">
-          <p>listening.fm</p>
-          <p>
-            Website to show currently listening and music profiles.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-g">Finished!</div>
-            <a href="https://github.com/arionukshini/listening-fm" target="_blank"><i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
+    <div class="project-tools">
+      <label class="project-search-label" for="project-search">Find a project</label>
+      <input id="project-search" class="project-search" type="search" placeholder="Search by name or description"
+        autocomplete="off" aria-controls="projects-list" aria-describedby="project-count" />
+      <div class="project-filters" role="group" aria-label="Filter projects by status">
+        <button class="project-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="project-filter" type="button" data-filter="progress" aria-pressed="false">In progress</button>
+        <button class="project-filter" type="button" data-filter="finished" aria-pressed="false">Finished</button>
       </div>
-      <div class="second-half animate__animated animate__fadeIn animate__slower">
-        <div class="project">
-          <p>Whitelist</p>
-          <p>
-            A Windows focus app that lets you whitelist desktop apps and websites
-            during timed focus sessions.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-y">WIP!</div>
-            <a href="https://github.com/arionukshini/Whitelist" target="_blank"><i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
-        <div class="project">
-          <p>Salah Times</p>
-          <p>
-            A Windows application which shows the prayer times for Kosovo.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-g">Finished!</div>
-            <a href="https://github.com/arionukshini/Salah-Times">
-              <i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
-        <div class="project">
-          <p>EduConnect</p>
-          <p>
-            A C# desktop app for managing students, classes, and academy data,
-            made for ARRA Academy.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-g">Finished!</div>
-            <a href="https://github.com/arionukshini/educonnect">
-              <i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
-        <div class="project">
-          <p>EduCon</p>
-          <p>
-            A PHP and MySQL web version of EduConnect for managing academy
-            data, made for ARRA Academy.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-g">Finished!</div>
-            <a href="https://github.com/arionukshini/EduCon">
-              <i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
-      </div>
-      <div class="third-half animate__animated animate__fadeIn animate__slower">
-        <div class="project">
-          <p>Contract & Payroll Management System</p>
-          <p>
-            A JavaFX and MySQL desktop system for managing employees, departments,
-            contracts, salaries, leave requests, and user access.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-g">Finished!</div>
-            <a href="https://github.com/arionukshini/grupi-10-knk">
-              <i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
-        <div class="project">
-          <p>Brain Boost LMS</p>
-          <p>
-            A PHP and MySQL e-learning platform where users can browse, buy,
-            and follow courses, with admin CRUD and secure downloads.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-g">Finished!</div>
-            <a href="https://github.com/arionukshini/UEB-2"><i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
-        <div class="project">
-          <p>Brain-Boost Frontend</p>
-          <p>
-            A futuristic learning website with course pages, interactive
-            brain-training games, animated UI, and a 3D rotating tag cloud.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-g">Finished!</div>
-            <a href="https://github.com/arionukshini/Brain-Boost"><i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
-      </div>
-      <div class="fourth-half animate__animated animate__fadeIn animate__slower">
-        <div class="project">
-          <p>Diino's Toolbox</p>
-          <p>
-            A Windows Terminal toolbox that brings useful tools into one
-            searchable, keyboard-driven interface.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-g">Finished!</div>
-            <a href="https://github.com/arionukshini/diinos-toolbox" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i></a>
-          </div>
-        </div>
-        <div class="project">
-          <p>Luna Tomato</p>
-          <p>
-            A university project kept private until submission to help prevent
-            it from being copied.
-          </p>
-          <div class="project-footer">
-            <div class="project-tag tag-y">Private</div>
-          </div>
-        </div>
-      </div>
+      <p id="project-count" class="project-count" aria-live="polite">Showing 15 projects</p>
     </div>
-  </div>
+    <div id="projects-list" class="projects-display" role="list" aria-label="Projects">
+      <article class="project" role="listitem" data-status="finished">
+        <h3>Witness</h3>
+        <p>Team Mosaic’s cybersecurity project seals incident evidence as soon as an attack is detected, then records signed hand-offs in a blockchain-anchored evidence trail. Winner of BlockJump Open Innovation Challenges 2026, Challenge 3: Cybersecurity.</p>
+        <div class="project-footer">
+          <div class="project-tags"><span class="project-tag tag-g">Finished</span><span class="project-tag tag-award">Challenge winner</span></div>
+          <a class="project-link" href="https://github.com/arionukshini/witness" target="_blank" rel="noopener" aria-label="View Witness source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="progress">
+        <h3>Spiced</h3>
+        <p>A modular Spicetify extension for Spotify with independently controlled quality-of-life tweaks, including round album art, snappier controls, and a decluttered Now Playing view.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-y">In progress</span>
+          <a class="project-link" href="https://github.com/arionukshini/Spiced" target="_blank" rel="noopener" aria-label="View Spiced source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="progress">
+        <h3>lyfe</h3>
+        <p>A private, offline-first Windows app for goals, important dates, moods, and trusted research. Personal data stays encrypted on the user’s own computer.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-y">In progress</span>
+          <a class="project-link" href="https://github.com/arionukshini/lyfe" target="_blank" rel="noopener" aria-label="View Lyfe source on GitHub (private repository; opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub · private</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="progress">
+        <h3>Luna Tomato Logistics</h3>
+        <p>A university project for the ESA Luna Tomato Logistics challenge, exploring and validating algorithms for satellite retrieval planning.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-y">In progress</span>
+          <a class="project-link" href="https://github.com/arionukshini/Luna-Tomato-Logistics" target="_blank" rel="noopener" aria-label="View the public Luna Tomato Logistics repository on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>Public GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="progress">
+        <h3>FIEK Hub</h3>
+        <p>A student platform for FIEK with verified information and study materials for IKS.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-y">In progress</span>
+          <a class="project-link" href="https://arionukshini.github.io/fiekhub/" target="_blank" rel="noopener" aria-label="Visit the FIEK Hub website (opens in a new tab)">
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Website</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="progress">
+        <h3>Spicetify Star Ratings</h3>
+        <p>A Spotify extension that lets you rate tracks out of five stars while listening.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-y">In progress</span>
+          <a class="project-link" href="https://github.com/arionukshini/spicetify-star-ratings" target="_blank" rel="noopener" aria-label="View Spicetify Star Ratings source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="finished">
+        <h3>listening.fm</h3>
+        <p>A website for showing what you are listening to and sharing music profiles.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-g">Finished</span>
+          <a class="project-link" href="https://github.com/arionukshini/listening-fm" target="_blank" rel="noopener" aria-label="View listening.fm source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="finished">
+        <h3>Whitelist</h3>
+        <p>A Windows focus app for choosing which desktop apps and websites stay available during timed focus sessions.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-g">Finished</span>
+          <a class="project-link" href="https://github.com/arionukshini/Whitelist" target="_blank" rel="noopener" aria-label="View Whitelist source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="progress">
+        <h3>Salah Times</h3>
+        <p>A Windows application that displays prayer times for Kosovo.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-y">In progress</span>
+          <a class="project-link" href="https://github.com/arionukshini/Salah-Times" target="_blank" rel="noopener" aria-label="View Salah Times source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="finished">
+        <h3>EduConnect</h3>
+        <p>A C# desktop app for managing students, classes, and academy data, made for ARRA Academy.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-g">Finished</span>
+          <a class="project-link" href="https://github.com/arionukshini/educonnect" target="_blank" rel="noopener" aria-label="View EduConnect source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="finished">
+        <h3>EduCon</h3>
+        <p>A PHP and MySQL web app for managing academy data, made for ARRA Academy.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-g">Finished</span>
+          <a class="project-link" href="https://github.com/arionukshini/EduCon" target="_blank" rel="noopener" aria-label="View EduCon source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="finished">
+        <h3>Contract &amp; Payroll Management System</h3>
+        <p>A JavaFX and MySQL desktop system for managing employees, departments, contracts, salaries, leave requests, and user access.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-g">Finished</span>
+          <a class="project-link" href="https://github.com/arionukshini/grupi-10-knk" target="_blank" rel="noopener" aria-label="View the Contract and Payroll Management System source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="finished">
+        <h3>Brain Boost LMS</h3>
+        <p>A PHP and MySQL e-learning platform for browsing, buying, and taking courses, with administration tools and secure downloads.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-g">Finished</span>
+          <a class="project-link" href="https://github.com/arionukshini/UEB-2" target="_blank" rel="noopener" aria-label="View Brain Boost LMS source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="finished">
+        <h3>Brain-Boost Frontend</h3>
+        <p>A learning website with course pages, interactive brain-training games, animated UI, and a 3D rotating tag cloud.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-g">Finished</span>
+          <a class="project-link" href="https://github.com/arionukshini/Brain-Boost" target="_blank" rel="noopener" aria-label="View Brain-Boost Frontend source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+      <article class="project" role="listitem" data-status="finished">
+        <h3>Diino’s Toolbox</h3>
+        <p>A Windows Terminal toolbox that brings useful tools into one searchable, keyboard-driven interface.</p>
+        <div class="project-footer">
+          <span class="project-tag tag-g">Finished</span>
+          <a class="project-link" href="https://github.com/arionukshini/diinos-toolbox" target="_blank" rel="noopener" aria-label="View Diino’s Toolbox source on GitHub (opens in a new tab)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          </a>
+        </div>
+      </article>
+    </div>
+    <p id="project-empty" class="project-empty" role="status" hidden>No projects match that search. Try another name or status.</p>
+  </section>
 
   <div class="skills">
     <h2 class="skill-title animate__animated animate__fadeInLeft">
